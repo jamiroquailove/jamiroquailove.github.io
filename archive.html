@@ -1,0 +1,14 @@
+---
+layout: page
+title: Archive
+permalink: /archive/
+---
+{% assign by_year = site.posts | group_by_exp: "p", "p.date | date: '%Y'" %}
+{% for year in by_year %}
+<h2 class="nocount">{{ year.name }}</h2>
+<ul>
+  {% for post in year.items %}
+  <li><strong>{{ post.date | date: "%m-%d" }}</strong> <a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
+  {% endfor %}
+</ul>
+{% endfor %}

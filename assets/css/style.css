@@ -1,0 +1,338 @@
+/* Modelled on the look of guzey.com: Encode Sans body, Dosis headings,
+   900px column, default browser link colours, thin grey rules. */
+
+/* ---------- Colours (light) ---------- */
+:root {
+  color-scheme: light;
+  --text: #121212;
+  --bg: #ffffff;
+  --muted: #9a9a9a;
+  --tags: #666666;
+  --note-num: #555555;
+  --rule: #dddddd;
+  --rule-strong: #cccccc;
+  --code-bg: lightgray;
+  --link: #0000ee;
+  --visited: #551a8b;
+  --mark: #ffff00;
+  --mark-text: #121212;
+}
+
+/* ---------- Colours (dark): follows the system unless the toggle says otherwise ---------- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --text: #e2e2e2;
+    --bg: #161616;
+    --muted: #8a8a8a;
+    --tags: #a0a0a0;
+    --note-num: #b0b0b0;
+    --rule: #3a3a3a;
+    --rule-strong: #4a4a4a;
+    --code-bg: #2c2c2c;
+    --link: #8ab4f8;
+    --visited: #c58af9;
+    --mark: #e6d200;
+    --mark-text: #121212;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --text: #e2e2e2;
+  --bg: #161616;
+  --muted: #8a8a8a;
+  --tags: #a0a0a0;
+  --note-num: #b0b0b0;
+  --rule: #3a3a3a;
+  --rule-strong: #4a4a4a;
+  --code-bg: #2c2c2c;
+  --link: #8ab4f8;
+  --visited: #c58af9;
+  --mark: #e6d200;
+  --mark-text: #121212;
+}
+
+a { color: var(--link); }
+a:visited { color: var(--visited); }
+.site-title a, .site-title a:visited { color: var(--link); }
+
+.theme-toggle {
+  font: inherit;
+  font-size: 0.85em;
+  color: var(--link);
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+html { font-size: 0.95em; }
+
+body {
+  margin: 8px;
+  color: var(--text);
+  background: var(--bg);
+  overflow-y: scroll;
+  font-family: 'Encode Sans', sans-serif;
+  font-weight: 400;
+  line-height: 1.5;
+  counter-reset: sidenote-counter;
+}
+
+/* ---------- Header ---------- */
+.site-header { max-width: 900px; margin: 0 auto; }
+
+.site-navi {
+  font-family: 'Dosis', sans-serif;
+  display: flex;
+  justify-content: flex-end;
+  align-items: baseline;
+}
+
+.site-title {
+  flex-grow: 1;
+  font-family: 'Dosis', sans-serif;
+  font-size: 1.7rem;
+  font-weight: normal;
+  margin: 10px 0 0 0;
+  padding: 0;
+}
+
+.site-navi-items {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: flex-end;
+  list-style: none;
+  margin: 10px 0 0 0;
+  padding: 0;
+}
+.site-navi-items.secondary { margin-top: 0; }
+.site-navi-items li { font-size: 1.2rem; padding-left: 20px; white-space: nowrap; }
+.site-navi-items.secondary li a { font-size: 0.85em; }
+
+hr, .site-header-bottom {
+  height: 0;
+  border: 0;
+  border-top: 1px solid var(--rule);
+}
+.site-header-bottom { max-width: 900px; margin: 0 auto 8px; }
+
+/* ---------- Main column ---------- */
+.main { max-width: 900px; margin: 0 auto; position: relative; width: 100%; }
+
+p { margin: 0.5rem; }
+ul, ol { margin-top: 0; overflow: hidden; }
+
+/* ---------- Headings ---------- */
+h1, h2, h3, h4, h5, h6 { margin: 0 0 0 8px; }
+
+h1 { font-family: 'Dosis', sans-serif; font-size: 36px; }
+
+h2 {
+  font-family: 'Dosis', sans-serif;
+  font-size: 28px;
+  margin-top: 24px;
+  border-left: 8px solid var(--rule);
+  padding-left: 12px;
+  margin-left: -12px;
+}
+
+h3 {
+  border-left: 4px solid var(--rule);
+  padding-left: 12px;
+  margin-left: -8px;
+}
+
+/* Numbered headings inside essays (1., 1.1., 1.1.1.) */
+.article { counter-reset: h2counter; }
+.article h2 { counter-reset: h3counter; }
+.article h3 { counter-reset: h4counter; }
+.article h2:before { content: counter(h2counter) ".\00a0"; counter-increment: h2counter; }
+.article h3:before { content: counter(h2counter) "." counter(h3counter) ".\00a0"; counter-increment: h3counter; }
+.article h4:before { content: counter(h2counter) "." counter(h3counter) "." counter(h4counter) ".\00a0"; counter-increment: h4counter; }
+.article .nocount:before { content: none; counter-increment: none; }
+
+/* ---------- Article ---------- */
+.article { margin-bottom: 40px; line-height: 1.5; }
+.article-title { margin: 10px 0 0 0.5rem; padding: 0; }
+
+.article img { max-width: 100%; box-sizing: border-box; border: 1px solid var(--rule); padding: 4px; }
+.article table { border: 1px solid var(--rule); border-collapse: collapse; margin: 0.5rem; }
+.article th, .article td { border: 1px solid var(--rule); padding: 4px; }
+.article > pre, .article > div { overflow-x: auto; }
+
+figure { display: block; margin: 0 8px; }
+figcaption { font-style: italic; }
+
+.post-date {
+  display: block;
+  clear: both;
+  margin: 1.5rem 0 1rem 0.5rem;
+  color: var(--muted);
+}
+
+blockquote {
+  margin: 0 0 0 40px;
+  border-left: 4px solid var(--rule-strong);
+  padding-left: 8px;
+  overflow: hidden;
+}
+blockquote blockquote { margin-left: 0; border-left-color: var(--rule); }
+
+pre, code {
+  font-family: monospace, serif;
+  background-color: var(--code-bg);
+  padding-left: 4px;
+  padding-right: 4px;
+}
+pre { padding: 4px; overflow-x: auto; }
+pre code { padding: 0; }
+
+mark.new {
+  background: var(--mark);
+  color: var(--mark-text);
+  padding-inline: 0.16em;
+  margin-inline-start: -0.16em;
+}
+
+.homepage_tags { color: var(--tags); font-weight: 400; }
+
+/* kramdown footnotes */
+.footnotes { font-size: 0.9rem; border-top: 1px solid var(--rule); margin-top: 2rem; padding-top: 0.5rem; }
+sup[role="doc-noteref"] a, a.footnote { text-decoration: none; }
+
+/* ---------- Newsletter box (homepage, floats right) ---------- */
+.newsletter-box {
+  box-sizing: border-box;
+  width: 410px;
+  max-width: calc(100% - 16px);
+  float: right;
+  clear: right;
+  padding: 4px;
+  margin: 0 10px 16px 16px;
+  border: 1px solid var(--rule);
+}
+.substack-embed {
+  display: block;
+  width: 100%;
+  max-width: 480px;
+  margin-inline: auto;
+  border: 0;
+  background: white;
+  filter: grayscale(1);
+}
+.post-subscribe { margin: 0 auto; text-align: center; }
+
+/* ---------- Table of contents (left margin on very wide screens) ---------- */
+.toc_outside { position: absolute; overflow: visible; left: -420px; }
+
+.toc {
+  float: left;
+  clear: left;
+  z-index: 10;
+  padding: 4px;
+  margin-bottom: 10px;
+  border-left: 4px solid var(--rule);
+  max-width: 370px;
+  position: relative;
+  font-size: 0.9em;
+}
+.toc-title { margin: -4px 0 4px 12px; font-size: 28px; font-weight: 700; font-family: 'Dosis', sans-serif; }
+.toc ul { list-style: none; padding: 0 0 0 12px; margin: 0; counter-reset: toccounter; }
+.toc ul li { font-weight: 700; padding: 0 0 0 12px; margin: 0; }
+.toc ul li:before { content: counter(toccounter) ".\00a0"; counter-increment: toccounter; }
+.toc ul li ul li { font-weight: 500; font-size: 14px; }
+.toc > nav > ul { padding-left: 0; }
+
+/* ---------- "5 random top posts" (left margin, wide screens only) ---------- */
+.notable {
+  position: absolute;
+  top: 40%;
+  margin-left: -290px;
+  max-width: 238px;
+  padding: 4px;
+  border-left: 4px solid var(--rule);
+  font-size: 0.9em;
+}
+.notable b { margin-left: 8px; }
+
+/* ---------- Sidenotes (Tufte-style) ---------- */
+.sidenote {
+  float: right;
+  clear: right;
+  margin-right: -25%;
+  width: 20%;
+  margin-top: 0;
+  margin-bottom: 16px;
+  font-size: 0.9rem;
+  position: relative;
+}
+.sidenote-number { counter-increment: sidenote-counter; }
+.sidenote-number:after, .sidenote:before {
+  font-family: 'Dosis', sans-serif;
+  position: relative;
+  vertical-align: baseline;
+  font-weight: 700;
+  color: var(--note-num);
+}
+.sidenote-number:after { content: counter(sidenote-counter); font-size: 1rem; top: -0.5rem; left: 0.1rem; }
+.sidenote:before { content: counter(sidenote-counter) " "; top: -0.5rem; }
+label.sidenote-number { display: inline; cursor: pointer; }
+input.margin-toggle { display: none; }
+
+/* ---------- Archive ---------- */
+.archive-list { list-style: disc; }
+
+/* ---------- Footer ---------- */
+.footer {
+  font-size: 0.8rem;
+  text-align: center;
+  color: var(--muted);
+  max-width: 900px;
+  margin: 20px auto;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1720px) {
+  .toc_outside { position: relative; left: 0; }
+  .toc { float: none; max-width: none; margin-right: 10px; }
+  .notable { display: none; }
+}
+
+@media (max-width: 1300px) {
+  .sidenote { display: none; }
+  .margin-toggle:checked + .sidenote {
+    display: block;
+    float: left;
+    left: 1rem;
+    clear: both;
+    width: 95%;
+    margin: 1rem 2.5%;
+  }
+}
+
+@media (max-width: 900px) {
+  .newsletter-box { float: none; clear: both; margin: 16px auto; }
+}
+
+@media (max-width: 768px) {
+  .site-header, .site-header-bottom, .main { width: 98%; box-sizing: border-box; }
+  .site-navi { flex-wrap: wrap; }
+  .main { overflow: hidden; }
+}
+
+@media (max-width: 480px) {
+  .newsletter-box iframe { height: 240px; }
+}
+
+@media print {
+  .footer, .post-subscribe, .notable { display: none; }
+}
+
+/* Substack's embed is always white: invert it in dark mode so it isn't a bright box */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .substack-embed { filter: grayscale(1) invert(0.9); }
+}
+:root[data-theme="dark"] .substack-embed { filter: grayscale(1) invert(0.9); }

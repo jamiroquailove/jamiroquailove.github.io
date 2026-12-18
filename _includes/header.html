@@ -1,0 +1,16 @@
+<header class="site-header">
+  <nav class="site-navi">
+    <h1 class="site-title"><a href="{{ '/' | relative_url }}">{{ site.title }}</a></h1>
+    <div>
+      <ul class="site-navi-items">
+        <li><a href="{{ '/subscribe/' | relative_url }}">Subscribe</a></li>
+        <li><a href="{{ '/about/' | relative_url }}">About</a></li>
+        <li><a href="{{ '/archive/' | relative_url }}">Archive</a></li>
+      </ul>
+      <ul class="site-navi-items secondary">
+        {% for link in site.extra_links %}<li><a href="{{ link.url | relative_url }}">{{ link.title }}</a></li>{% endfor %}
+        {% include theme-toggle.html %}
+      </ul>
+    </div>
+  </nav>
+</header>

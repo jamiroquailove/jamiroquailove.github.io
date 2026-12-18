@@ -1,0 +1,42 @@
+title: kieren              # shown top-left, like guzey.com
+author: kieren
+description: Essays, notes and links.
+email: ""                  # shown on the homepage if set
+twitter: ""                # handle without the @, shown on the homepage if set
+url: "https://jamiroquailove.github.io"
+baseurl: ""                # e.g. /blog if the repo isn't named yourname.github.io
+
+permalink: /:title/
+markdown: kramdown
+timezone: Europe/London
+
+plugins:
+  - jekyll-feed
+
+# Homepage groups. Give a post `tier: <id>` in its front matter to list it here.
+# Posts with a tier also appear in the "random top posts" box beside essays.
+home_sections:
+  - id: most-notable
+    title: Most notable
+  - id: personal
+    title: Personal
+  - id: advice
+    title: Advice
+  - id: tech
+    title: Tech
+
+# Header links (second, smaller row)
+extra_links:
+  - title: Links
+    url: /links/
+  - title: Notes
+    url: /notes/
+
+# Paste your Substack name (the bit before .substack.com) to show a signup box
+substack: ""
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor

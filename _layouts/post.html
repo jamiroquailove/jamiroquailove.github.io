@@ -1,0 +1,55 @@
+---
+layout: default
+---
+<article class="article">
+  <h1 class="article-title">{{ page.title }}</h1>
+
+  {% if page.toc %}
+  <div class="toc_outside">
+    <aside class="toc">
+      <p class="toc-title">Table of Contents</p>
+      <nav id="TableOfContents"></nav>
+    </aside>
+  </div>
+  {% endif %}
+
+  {% assign others = site.posts | where_exp: "p", "p.tier" | where_exp: "p", "p.url != page.url" | sample: 5 %}
+  {% if others.size > 0 %}
+  <aside class="notable">
+    <b>{{ others.size }} random top post{% if others.size > 1 %}s{% endif %}</b>
+    {% for p in others %}<br><a href="{{ p.url | relative_url }}">{{ p.title }}</a>{% endfor %}
+  </aside>
+  {% endif %}
+
+  {{ content }}
+
+  <span class="post-date">
+    created: <i><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y-%m-%d" }}</time>;</i>
+    modified: <i><time>{{ page.modified | default: page.date | date: "%Y-%m-%d" }}</time></i>
+  </span>
+</article>
+
+{% if site.substack and site.substack != "" %}
+<hr>
+{% include subscribe.html class="post-subscribe" %}
+{% endif %}
+
+{% if page.toc %}
+<script>
+// Builds the table of contents from the post's ## and ### headings.
+(function () {
+  var nav = document.getElementById('TableOfContents');
+  var heads = document.querySelectorAll('.article h2, .article h3');
+  if (!nav || !heads.length) { var box = document.querySelector('.toc_outside'); if (box) box.remove(); return; }
+  var root = document.createElement('ul'), currentSub = null, lastLi = null;
+  heads.forEach(function (h) {
+    if (!h.id) return;
+    var li = document.createElement('li'), a = document.createElement('a');
+    a.href = '#' + h.id; a.textContent = h.textContent; li.appendChild(a);
+    if (h.tagName === 'H2' || !lastLi) { root.appendChild(li); lastLi = li; currentSub = null; }
+    else { if (!currentSub) { currentSub = document.createElement('ul'); lastLi.appendChild(currentSub); } currentSub.appendChild(li); }
+  });
+  nav.appendChild(root);
+})();
+</script>
+{% endif %}

@@ -1,0 +1,32 @@
+---
+layout: default
+---
+{% comment %} ---- Edit your intro here ---- {% endcomment %}
+<p>Hi, I'm {{ site.author }}. This is where I write essays, notes and links.</p>
+<ul>
+  {% if site.email and site.email != "" %}<li>Feel free to email me at <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</li>{% endif %}
+  {% if site.twitter and site.twitter != "" %}<li>My Twitter is <a href="https://twitter.com/{{ site.twitter }}">@{{ site.twitter }}</a>.</li>{% endif %}
+  <li><a href="{{ '/about/' | relative_url }}">More about me</a>.</li>
+</ul>
+
+{% include subscribe.html class="newsletter-box" height="200" %}
+
+{% assign latest = site.posts | first %}
+{% if latest %}
+<p><strong><mark class="new">New post</mark></strong> — <a href="{{ latest.url | relative_url }}">{{ latest.title }}</a></p>
+{% endif %}
+
+{% for section in site.home_sections %}
+  {% assign posts = site.posts | where: "tier", section.id %}
+  {% if posts.size > 0 %}
+<p><strong>{{ section.title }}</strong></p>
+<ul>
+  {% for post in posts %}
+  <li><a href="{{ post.url | relative_url }}">{{ post.title }}</a>{% if post.tags.size > 0 %} <span class="homepage_tags">{% for tag in post.tags %} #{{ tag }}{% endfor %}</span>{% endif %}</li>
+  {% endfor %}
+</ul>
+  {% endif %}
+{% endfor %}
+
+<hr>
+<p><a href="{{ '/archive/' | relative_url }}">Full archive sorted by date</a></p>

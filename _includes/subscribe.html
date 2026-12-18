@@ -1,0 +1,6 @@
+{% comment %} Substack signup box. Pass class="newsletter-box" (homepage) or class="post-subscribe" (end of posts). {% endcomment %}
+{% if site.substack and site.substack != "" %}
+<div class="{{ include.class | default: 'post-subscribe' }}">
+  <iframe class="substack-embed" src="https://{{ site.substack }}.substack.com/embed" width="480" height="{{ include.height | default: 320 }}" frameborder="0" scrolling="no" title="Subscribe"></iframe>
+</div>
+{% endif %}
